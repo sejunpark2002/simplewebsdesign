@@ -297,7 +297,6 @@
 
     heroPanel();
     statementScrub();
-    workScrub();
     startLoop();
   }
 

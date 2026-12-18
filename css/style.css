@@ -474,10 +474,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ══════════ 3 · HIGHLIGHT PROJECTS ══════════ */
 .work { background: var(--bg-primary); }
-.work-pin-wrap { height: 170vh; position: relative; }
+.work-pin-wrap { position: relative; }
 .work-stage {
-  position: sticky;
-  top: 0;
+  position: relative;
   height: auto;          /* fits the collage, so no dead space under the images */
   overflow: hidden;
   padding-block: 0 clamp(20px, 3vh, 40px);
@@ -1211,9 +1210,9 @@ html.reveal-forced .statement-h2 .line {
   .work-pin-wrap { height: auto; }
   .work-stage { position: static; height: auto; overflow: visible; }
   .work-head, .work-foot { position: static; padding-inline: var(--gutter); }
-  .work-head { margin-bottom: 22px; }
+  .work-head { padding-top: 72px; margin-bottom: 24px; }
   .work-foot { margin-top: 26px; }
-  .collage { position: static; align-items: start; }
+  .collage { position: static; align-items: start; padding-top: 0; }
   .collage-col {
     margin-top: 0 !important;
     transform: none !important;
