@@ -64,12 +64,23 @@ module.exports = async function handler(req, res) {
   // honeypot: bots fill hidden fields, so accept and drop it
   if ((body._gotcha || "").trim()) return done(200, { ok: true });
 
+  // timing trap: real people take >3s to fill the form; bots submit instantly
+  const elapsed = Date.now() - Number(body._t || 0);
+  if (!body._t || elapsed < 3000) return done(200, { ok: true });
+
   const invalid = validate(body);
   if (invalid) return done(400, { error: invalid });
 
   if (!process.env.RESEND_API_KEY) {
     console.error("RESEND_API_KEY is not set");
     return done(500, { error: "The form isn't configured yet — please email us directly." });
+  }
+
+  // spam filters: links in the name, too many URLs, or CJK-free link-bait
+  const urls = (body.message.match(/https?:\/\/|www\./gi) || []).length;
+  if (/https?:\/\/|www\./i.test(body.name) || urls > 1 ||
+      /\b(backlinks?|crypto|casino|viagra|bitcoin)\b/i.test(body.message)) {
+    return done(200, { ok: true });
   }
 
   const name = body.name.trim();

@@ -10,6 +10,7 @@
   if (!form) return;
 
   var status = document.getElementById("formStatus");
+  var loadedAt = Date.now();
   var submitBtn = form.querySelector(".form-submit");
 
   form.addEventListener("submit", function (e) {
@@ -24,6 +25,7 @@
 
     var payload = {};
     new FormData(form).forEach(function (value, key) { payload[key] = value; });
+    payload._t = loadedAt;
 
     fetch(form.action, {
       method: "POST",
