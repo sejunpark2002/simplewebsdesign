@@ -478,9 +478,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 .work-stage {
   position: sticky;
   top: 0;
-  height: 100vh;
+  height: auto;          /* fits the collage, so no dead space under the images */
   overflow: hidden;
-  padding-block: clamp(28px, 6vh, 72px);
+  padding-block: 0 clamp(20px, 3vh, 40px);
 }
 .work-head, .work-foot {
   position: absolute;
@@ -497,12 +497,11 @@ ul { margin: 0; padding: 0; list-style: none; }
 .work-foot .pill { pointer-events: auto; }
 
 .collage {
-  position: absolute;
-  inset: 0;
+  position: relative;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: clamp(14px, 1.6vw, 26px);
-  padding: clamp(80px, 12vh, 110px) var(--gutter) 0;
+  padding: clamp(120px, 17vh, 160px) var(--gutter) 0;
   align-items: start;   /* every column starts on the same line */
 }
 .collage-col {
