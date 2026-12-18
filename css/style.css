@@ -474,7 +474,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ══════════ 3 · HIGHLIGHT PROJECTS ══════════ */
 .work { background: var(--bg-primary); }
-.work-pin-wrap { height: 260vh; position: relative; }
+.work-pin-wrap { height: 170vh; position: relative; }
 .work-stage {
   position: sticky;
   top: 0;
@@ -502,7 +502,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: clamp(14px, 1.6vw, 26px);
-  padding: clamp(96px, 16vh, 150px) var(--gutter) 0;
+  padding: clamp(80px, 12vh, 110px) var(--gutter) 0;
   align-items: start;   /* every column starts on the same line */
 }
 .collage-col {

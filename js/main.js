@@ -231,7 +231,7 @@
     if (!wrap) return;
     var cols = $$(".collage-col");
     var imgs = $$(".browser-tile img");
-    var travel = [[40, -120], [40, -120], [40, -120], [40, -120], [40, -120], [40, -120]];
+    var travel = [[0, -60], [0, -60], [0, -60], [0, -60], [0, -60], [0, -60]];
 
     scrubs.push(function () {
       var p = pinProgress(wrap);
